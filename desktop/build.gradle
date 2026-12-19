@@ -1,0 +1,21 @@
+plugins {
+    id 'org.jetbrains.kotlin.jvm'
+    id 'org.jetbrains.compose'
+    id 'org.jetbrains.kotlin.plugin.compose'
+    id 'application'
+}
+java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+kotlin { sourceSets.main.kotlin.srcDir('../ui') }
+dependencies {
+    implementation project(':core')
+    implementation(project.hasProperty('windowsDist') ? compose.desktop.windows_x64 : compose.desktop.currentOs)
+    implementation compose.material
+    implementation 'com.google.zxing:core:3.5.3'
+    implementation 'org.bouncycastle:bcpkix-jdk18on:1.80'
+}
+application { mainClass = 'ma.ensa.atlas.desktop.MainKt'; applicationName = 'AtlasLink' }
+tasks.register('protocolCheck', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'ma.ensa.atlas.ProtocolCheck'
+}

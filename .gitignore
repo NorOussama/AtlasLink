@@ -1,0 +1,39 @@
+# Gradle, Kotlin et résultats de compilation
+.gradle/
+.kotlin/
+build/
+out/
+.verification/
+*.class
+*.apk
+*.aab
+*.apks
+*.log
+*.zip
+*.hprof
+*.dex
+.externalNativeBuild/
+.cxx/
+
+# Fichiers locaux des IDE et du système
+.idea/
+.vscode/
+*.iml
+local.properties
+.DS_Store
+Thumbs.db
+
+# Secrets, comptes locaux et captures de démonstration
+.env
+.env.*
+key.properties
+keystore.properties
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.account
+*.pcap
+*.pcapng
